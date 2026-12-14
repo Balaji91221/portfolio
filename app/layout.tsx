@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site-url"
 import type React from "react"
 import type { Metadata } from "next"
 import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google"
@@ -18,7 +19,7 @@ const description =
   "Applied AI Engineer building production voice AI, RAG, LLM infrastructure, MCP tooling and multi-agent systems. LinkedIn content creator on applied AI."
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: siteUrl,
   title: {
     default: `${siteName} — Applied AI Engineer`,
     template: `%s — ${siteName}`,

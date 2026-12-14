@@ -280,7 +280,7 @@ export default function ExperiencePage() {
               <motion.article
                 key={lecture.title}
                 {...fadeUp(index)}
-                className="group h-full"
+                className="group h-full min-w-0"
               >
                 <GlowCard className="card-glow card-lift flex h-full flex-col rounded-lg border border-border/60 bg-card p-5 md:p-6">
                 {/* Poster */}
@@ -299,7 +299,7 @@ export default function ExperiencePage() {
                 <div className="mt-6 flex flex-1 flex-col">
                   <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-primary mb-3">
                     <lecture.icon className="w-3.5 h-3.5" />
-                    <span className="truncate">{lecture.event}</span>
+                    <span className="min-w-0">{lecture.event}</span>
                   </div>
 
                   <h3 className="text-xl md:text-2xl font-bold tracking-tight leading-tight">

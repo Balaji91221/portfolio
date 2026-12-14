@@ -473,6 +473,24 @@ export default function ProjectsPage() {
                     <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-4">
                       {project.description}
                     </p>
+                    {project.title === "PromptForge" && (
+                      <details className="mb-4 text-sm leading-relaxed text-muted-foreground">
+                        <summary className="cursor-pointer font-medium text-foreground">
+                          PromptForge case study
+                        </summary>
+                        <div className="mt-3 space-y-2">
+                          <p>Rough prompts often leave out the audience, output format, or success criteria.</p>
+                          <p>
+                            I built a shared rewrite engine for a Chrome extension and an MCP server.
+                            The extension explains each rewrite and lets users accept, edit, or dismiss it.
+                          </p>
+                          <p>
+                            I verified the full rewrite and accept flow in ChatGPT and tested the MCP
+                            tool call and response in Claude Code.
+                          </p>
+                        </div>
+                      </details>
+                    )}
                     <div className="flex flex-wrap gap-1.5 mb-5">
                       {project.tech.slice(0, MAX_VISIBLE_TECH).map((t) => (
                         <Badge key={t} variant="outline" className={techBadgeClass}>

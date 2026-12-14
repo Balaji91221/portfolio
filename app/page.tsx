@@ -165,7 +165,7 @@ export default function HomePage() {
               {/* Compact portrait for phones and tablets; the full column below is desktop only */}
               <motion.div
                 {...portraitIn(0)}
-                className="lg:hidden mb-6 h-28 w-28 overflow-hidden rounded-lg ring-1 ring-border bg-card"
+                className="lg:hidden mb-4 h-20 w-20 sm:mb-6 sm:h-28 sm:w-28 overflow-hidden rounded-lg ring-1 ring-border bg-card"
               >
                 <Image
                   src={balaji}
@@ -179,12 +179,12 @@ export default function HomePage() {
 
               <motion.p
                 {...heroIn(0)}
-                className="text-xs font-mono uppercase tracking-[0.3em] text-primary mb-8"
+                className="text-xs font-mono uppercase tracking-[0.3em] text-primary mb-4 sm:mb-8"
               >
                 Applied AI Engineer · Samco Securities · India
               </motion.p>
 
-              <h1 className="mask-lines mb-8 select-none">
+              <h1 className="mask-lines mb-4 sm:mb-8 select-none">
                 <span className="mask-line">
                   <span
                     style={lineDelay("0.05s")}
@@ -203,7 +203,7 @@ export default function HomePage() {
                 </span>
               </h1>
 
-              <div className="mask-lines mb-8">
+              <div className="mask-lines mb-4 sm:mb-8">
                 <span className="mask-line">
                   <span
                     style={lineDelay("0.3s")}
@@ -216,7 +216,7 @@ export default function HomePage() {
 
               <motion.p
                 {...heroIn(0.45)}
-                className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-10"
+                className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-5 sm:mb-10"
               >
                 I build and operate production AI systems across voice AI, RAG, and multi-agent
                 automation. I work with Claude and ChatGPT, build MCP tooling, and write about

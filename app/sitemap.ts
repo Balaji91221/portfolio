@@ -1,14 +1,13 @@
 import type { MetadataRoute } from "next"
 
-// Same base-URL rule as metadataBase in app/layout.tsx.
-const baseUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000")
+import { siteUrl } from "@/lib/site-url"
 
 const routes = ["/", "/projects", "/about", "/experience", "/contact"]
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
   return routes.map((route) => ({
-    url: new URL(route, baseUrl).href,
+    url: new URL(route, siteUrl).href,
     lastModified,
   }))
 }
