@@ -218,9 +218,9 @@ export default function HomePage() {
                 {...heroIn(0.45)}
                 className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-10"
               >
-                GenAI and Applied AI Engineer building and operating production AI systems across
-                voice AI, RAG, LLM infrastructure, MCP tooling and multi-agent automation. I also
-                write about applied AI engineering on{" "}
+                I build and operate production AI systems across voice AI, RAG, and multi-agent
+                automation. I work with Claude and ChatGPT, build MCP tooling, and write about
+                applied AI engineering on{" "}
                 <a
                   href="https://www.linkedin.com/in/kelavathbalajinaik/"
                   target="_blank"
@@ -343,15 +343,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Skills index="01" eyebrow="Skills" title="What I work with" showLandscape />
-
       {/* ============ SELECTED WORK — sticky stack ============ */}
       <section className="border-t border-border/60 py-24 md:py-32 px-4 md:px-6 lg:px-8 relative">
         <div className="container mx-auto max-w-6xl relative">
           <div className="flex items-end justify-between flex-wrap gap-6 mb-16 md:mb-20">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.3em] text-primary mb-4">
-                02 — Selected Work
+                01 — Selected Work
               </p>
               <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
                 <RevealText>Selected work</RevealText>
@@ -442,6 +440,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <Skills index="02" eyebrow="Skills" title="What I work with" showLandscape />
 
       {/* ============ WRITING ============ */}
       <section className="border-t border-border/60 py-24 md:py-32 px-4 md:px-6 lg:px-8">

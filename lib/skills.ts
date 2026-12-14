@@ -81,6 +81,9 @@ export const skillGroups: SkillGroup[] = [
     icon: Bot,
     primary: true,
     items: [
+      { name: "Claude", icon: SiClaude },
+      { name: "ChatGPT", icon: SiOpenai },
+      { name: "Prompt design", icon: MessageSquare },
       { name: "MCP", icon: Network },
       { name: "A2A", icon: GitBranch },
       { name: "LangGraph", icon: SiLanggraph },
@@ -90,7 +93,6 @@ export const skillGroups: SkillGroup[] = [
       { name: "Structured outputs", icon: Braces },
       { name: "Multi-agent systems", icon: Workflow },
       { name: "OpenAI", icon: SiOpenai },
-      { name: "Claude", icon: SiClaude },
       { name: "Gemini", icon: SiGooglegemini },
     ],
   },
