@@ -1,12 +1,9 @@
 "use client"
 
 import { useState } from "react"
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ExternalLink, Github } from "lucide-react"
-import { GlowCard } from "@/components/glow-card"
-import { RevealText, ImageReveal } from "@/components/reveal"
 import Image, { type StaticImageData } from "next/image"
 import resume from "./resume.webp"
 import crypto from "./crypto.webp"
@@ -20,7 +17,6 @@ import jobtracker from "./jobtracker.webp"
 import exploreease from "./travel.webp"
 import dashboard from "./mauth.webp"
 
-const EASE = [0.22, 1, 0.36, 1] as const
 
 type Project = {
   id: number
@@ -36,7 +32,7 @@ type Project = {
   // "#" means there is no deployment separate from the repo, so no Live link is shown.
   liveUrl: string
   githubUrl: string
-  featured: boolean
+  featured?: boolean
 }
 
 const projects: Project[] = [
@@ -84,7 +80,7 @@ const projects: Project[] = [
   {
     id: 201,
     title: "Semantic Search Engine",
-    description: "Meaning-based search built with vector embeddings and Next.js — the foundation of a production RAG pipeline.",
+    description: "Meaning-based search built with vector embeddings and Next.js — a prototype for retrieving related passages.",
     image: "/projects/generated-v2/semantic-search-engine.webp",
     tech: ["Next.js", "Vector DB", "Embeddings", "RAG"],
     category: "LLM / RAG",
@@ -136,7 +132,6 @@ const projects: Project[] = [
     category: "ML / DL",
     liveUrl: "#",
     githubUrl: "https://github.com/Balaji91221/snake-ai-pytorch",
-    featured: true,
   },
   {
     id: 302,
@@ -147,7 +142,6 @@ const projects: Project[] = [
     category: "ML / DL",
     liveUrl: "https://face-ai-lemon.vercel.app",
     githubUrl: "https://github.com/Balaji91221/faceAi",
-    featured: true,
   },
   {
     id: 303,
@@ -249,7 +243,7 @@ const projects: Project[] = [
     tech: ["Next.js", "Tailwind CSS", "Lucide Icons", "Video.js", "ML", "TypeScript"],
     category: "Full-Stack",
     liveUrl: "https://exproseease.vercel.app/",
-    githubUrl: "https://github.com/Balaji91221/travel-ExploreEase",
+    githubUrl: "#",
     featured: false,
   },
   {
@@ -259,7 +253,7 @@ const projects: Project[] = [
     image: dashboard,
     tech: ["React", "Next.js", "Tailwind CSS", "Recharts", "Lucide Icons"],
     category: "Frontend",
-    liveUrl: "https://analytics.mauthn.mukham.in/",
+    liveUrl: "#",
     githubUrl: "https://github.com/Balaji91221/DF-dashboard",
     featured: false,
   },
@@ -337,9 +331,7 @@ const footerLinkClass =
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All")
   const [showAll, setShowAll] = useState(false)
-  // Only transitions are gated on this: it is null during SSR, so anything that changes
-  // rendered markup or inline styles would not hydrate for reduced-motion visitors.
-  const prefersReduced = useReducedMotion()
+
 
   const isAll = selectedCategory === "All"
   const inCategory = isAll ? projects : projects.filter((project) => project.category === selectedCategory)
@@ -349,24 +341,16 @@ export default function ProjectsPage() {
 
   return (
     <div className="min-h-screen pt-28 md:pt-32 pb-24 px-4 md:px-6 lg:px-8 relative">
-      {/* Background layers */}
-      <div className="absolute inset-0 grid-pattern opacity-30 pointer-events-none" />
-      <div className="absolute inset-x-0 top-0 h-[55vh] overflow-hidden pointer-events-none opacity-50">
-        <div className="aurora" />
-      </div>
-
       <div className="container mx-auto max-w-6xl relative z-10">
         {/* ============ HEADER ============ */}
         <header className="mb-12 md:mb-16">
           <p className="text-xs font-mono uppercase tracking-[0.25em] text-primary mb-4">Projects</p>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05]">
-              <RevealText>
-                Selected <span className="font-serif italic font-normal gradient-text-aurora">work</span>
-              </RevealText>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]">
+                Selected <span className="text-primary">work</span>
             </h1>
             <p className="text-base md:text-lg text-muted-foreground max-w-md md:text-right">
-              Developer tools, agentic systems, RAG pipelines, and the full-stack apps that bring them to life.
+              Independent work in developer tools, agent coordination, voice and search.
             </p>
           </div>
           <p className="mt-6 text-xs font-mono text-muted-foreground">
@@ -374,11 +358,24 @@ export default function ProjectsPage() {
           </p>
         </header>
 
+        <article className="mb-10 max-w-3xl border-l-2 border-primary pl-5">
+          <h2 className="text-xl font-semibold">AI agent platform</h2>
+          <p className="mt-3 leading-7 text-muted-foreground">
+            I built a platform that lets people describe an agent, schedule its work and connect tools
+            like Slack and Google Sheets. I separated the FastAPI service, scheduler, workers and
+            notifications so workers can scale independently. PostgreSQL and Redis coordinate the work.
+          </p>
+          <details className="mt-3">
+            <summary>Agent coordination</summary>
+            <p className="mt-3 leading-7 text-muted-foreground">
+              A lead agent delegates tasks to specialist agents. I implemented A2A for discovery and
+              communication, MCP for tools and encrypted storage for integration tokens.
+            </p>
+          </details>
+        </article>
+
         {/* ============ FILTERS ============ */}
-        <motion.nav
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={prefersReduced ? { duration: 0 } : { duration: 0.5, ease: EASE, delay: 0.1 }}
+        <nav
           className="flex flex-wrap gap-2 mb-10 md:mb-14"
           aria-label="Filter projects by category"
         >
@@ -392,64 +389,48 @@ export default function ProjectsPage() {
                 type="button"
                 onClick={() => setSelectedCategory(category)}
                 aria-pressed={active}
-                className={`relative inline-flex items-center justify-center min-h-[44px] md:min-h-0 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-colors duration-200 border ${
+                className={`relative inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider transition-colors duration-200 border ${
                   active
                     ? "text-background border-transparent"
                     : "text-muted-foreground border-border/60 hover:border-foreground/40 hover:text-foreground"
                 }`}
               >
                 {active && (
-                  <motion.span
-                    layoutId="active-category-pill"
-                    className="absolute inset-0 rounded-full bg-foreground shadow-lg shadow-primary/20"
-                    transition={prefersReduced ? { duration: 0 } : { duration: 0.3, ease: EASE }}
+                  <span
+                    className="absolute inset-0 rounded-full bg-foreground "
                   />
                 )}
                 <span className="relative z-10">
                   {category}
-                  <span className={`ml-2 text-[11px] ${active ? "text-background/70" : "text-muted-foreground/60"}`}>
+                  <span className={`ml-2 text-[11px] ${active ? "text-background/70" : "text-muted-foreground"}`}>
                     {count}
                   </span>
                 </span>
               </button>
             )
           })}
-        </motion.nav>
+        </nav>
 
         {/* ============ PROJECTS GRID ============ */}
-        <motion.div
-          layout
-          transition={prefersReduced ? { duration: 0 } : { duration: 0.5, ease: EASE }}
+        <div
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
         >
-          <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project, index) => (
-              <motion.article
+            {visibleProjects.map((project) => (
+              <article
                 key={project.id}
-                layout
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={
-                  prefersReduced
-                    ? { duration: 0 }
-                    : { duration: 0.5, ease: EASE, delay: Math.min(index * 0.05, 0.3) }
-                }
-                viewport={{ once: true }}
                 className="group h-full"
               >
-                <GlowCard className="card-glow card-lift h-full flex flex-col rounded-lg border border-border/60 bg-card overflow-hidden hover:border-primary/40">
+                <div className="h-full flex flex-col rounded-lg border border-border/60 bg-card overflow-hidden hover:border-primary/40">
                   {/* Media */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-muted/40">
-                    <ImageReveal>
                       <Image
                         src={project.image}
                         alt={project.imageAlt ?? project.title}
                         width={640}
                         height={400}
+                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 380px"
                         className={`absolute inset-0 w-full h-full ${project.imageFit === "contain" ? "object-contain bg-white" : "object-cover saturate-[0.8] group-hover:saturate-100 group-hover:scale-[1.04] transition-all duration-700"}`}
                       />
-                    </ImageReveal>
 
                     {project.featured && (
                       <span className="absolute top-3 left-3 inline-flex items-center bg-primary text-primary-foreground text-[11px] font-mono uppercase tracking-wider rounded-full px-2.5 py-1">
@@ -470,7 +451,7 @@ export default function ProjectsPage() {
                     <h2 className="text-lg font-semibold tracking-tight leading-snug mb-2 group-hover:text-primary transition-colors">
                       {project.title}
                     </h2>
-                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-4">
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                       {project.description}
                     </p>
                     {project.title === "PromptForge" && (
@@ -505,7 +486,7 @@ export default function ProjectsPage() {
                     </div>
 
                     {/* Footer */}
-                    <div className="mt-auto flex items-center gap-4 pt-4 border-t border-border/40">
+                    <div className="mt-auto flex flex-wrap items-center gap-4 pt-4 border-t border-border/40">
                       {project.liveUrl !== "#" && (
                         <a
                           href={project.liveUrl}
@@ -541,11 +522,10 @@ export default function ProjectsPage() {
                       )}
                     </div>
                   </div>
-                </GlowCard>
-              </motion.article>
+                </div>
+              </article>
             ))}
-          </AnimatePresence>
-        </motion.div>
+        </div>
 
         {isAll && !showAll && hiddenCount > 0 && (
           <div className="mt-10 flex justify-center">

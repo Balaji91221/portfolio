@@ -22,14 +22,14 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: "flex", fontSize: 24, letterSpacing: 6, color: "#2fd38f" }}>
-          APPLIED AI ENGINEER · LINKEDIN CONTENT CREATOR
+          APPLIED AI ENGINEER
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", fontSize: 88, fontWeight: 700, lineHeight: 1 }}>
             Kelavath Balaji Naik
           </div>
           <div style={{ display: "flex", fontSize: 34, color: "#94a3b8" }}>
-            Agentic AI · RAG · MCP · Production LLM Systems
+            Voice AI · Retrieval · Agent infrastructure
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#94a3b8" }}>
