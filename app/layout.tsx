@@ -1,7 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Inter, JetBrains_Mono, Instrument_Serif } from "next/font/google"
-import { MotionConfig } from "framer-motion"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Navigation } from "@/components/navigation"
@@ -57,17 +56,15 @@ export default function RootLayout({
           Skip to content
         </a>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <MotionConfig reducedMotion="user">
-            <div className="min-h-screen bg-background text-foreground relative">
-              <ScrollProgress />
-              <Navigation />
-              <main id="main" tabIndex={-1} className="outline-none">
-                <PageTransition>{children}</PageTransition>
-              </main>
-              <Footer />
-            </div>
-            <Toaster />
-          </MotionConfig>
+          <div className="min-h-screen bg-background text-foreground relative">
+            <ScrollProgress />
+            <Navigation />
+            <main id="main" tabIndex={-1} className="outline-none">
+              <PageTransition>{children}</PageTransition>
+            </main>
+            <Footer />
+          </div>
+          <Toaster />
         </ThemeProvider>
       </body>
     </html>
