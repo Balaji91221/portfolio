@@ -1,6 +1,5 @@
 "use client"
 
-import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Home, ArrowLeft } from "lucide-react"
 import Link from "next/link"
@@ -13,10 +12,7 @@ export default function NotFound() {
       <div className="aurora opacity-40 pointer-events-none" />
 
       <div className="container mx-auto max-w-6xl relative z-10 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        <div
           className="max-w-2xl mx-auto"
         >
           <p className="text-xs font-mono uppercase tracking-[0.25em] text-primary mb-6">
@@ -57,7 +53,7 @@ export default function NotFound() {
               Go back
             </Button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </div>
   )

@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import {
@@ -16,11 +15,11 @@ import {
 } from "@/components/ui/sheet"
 import { Menu, X, Github, Linkedin, Download, ArrowUpRight } from "lucide-react"
 import Image from "next/image"
-import balaji from "../public/profile-pic.png"
+import balaji from "../public/balaji-professional.jpg"
 
 const navItems = [
   { name: "Home", href: "/" },
-  { name: "Work", href: "/projects" },
+  { name: "Projects", href: "/projects" },
   { name: "About", href: "/about" },
   { name: "Experience", href: "/experience" },
 ]
@@ -40,15 +39,7 @@ const menuButtonClass =
 
 export function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 16)
-    handleScroll()
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
 
   // Close the menu after navigation and when the window grows past the phone layout.
   useEffect(() => {
@@ -70,20 +61,8 @@ export function Navigation() {
   }
 
   return (
-    <motion.header
-      initial={{ y: -32, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-3 md:top-4 z-50 px-3"
-    >
-      <nav
-        aria-label="Primary"
-        className={`relative mx-auto flex h-14 items-center justify-between gap-2 rounded-full border pl-2 pr-2 transition-[max-width,background-color,border-color,box-shadow] duration-300 ${
-          scrolled
-            ? "max-w-3xl border-border bg-background/85 shadow-md shadow-black/10 backdrop-blur-xl"
-            : "max-w-4xl border-border/60 bg-background/55 shadow-lg shadow-black/10 backdrop-blur-xl"
-        }`}
-      >
+    <header className="fixed inset-x-0 top-0 z-50 border-b bg-background">
+      <nav aria-label="Primary" className="shell flex h-[72px] items-center justify-between gap-1">
         {/* Logo */}
         <Link href="/" className="group flex shrink-0 items-center gap-2.5 rounded-full py-1 pl-1 pr-2">
           <span className="block h-9 w-9 overflow-hidden rounded-full ring-1 ring-border transition-shadow duration-200 group-hover:ring-2 group-hover:ring-primary">
@@ -102,18 +81,16 @@ export function Navigation() {
           {navItems.map((item) => (
             <Link
               key={item.name}
-              href={item.href}
-              className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-200 ${
+              href={item.href} aria-current={isActive(item.href) ? "page" : undefined}
+              className={`relative rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                 isActive(item.href)
                   ? "text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {isActive(item.href) && (
-                <motion.span
-                  layoutId="activeNavTab"
+                <span
                   className="absolute inset-0 rounded-full bg-primary"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
               <span className="relative z-10">{item.name}</span>
@@ -161,7 +138,7 @@ export function Navigation() {
                 hidden here and a 44 px one is rendered in the header row below. */}
             <SheetContent
               side="top"
-              className="inset-x-3 top-3 rounded-lg border border-border/60 bg-background/95 p-3 shadow-xl backdrop-blur-xl data-[state=open]:duration-300 [&>button:last-child]:hidden"
+              className="inset-x-3 top-3 max-h-[95dvh] overflow-y-auto rounded-lg border border-border/60 bg-background/95 p-3 shadow-xl backdrop-blur-xl data-[state=open]:duration-300 [&>button:last-child]:hidden"
             >
               <div className="flex items-center justify-between pl-3">
                 <SheetTitle className="text-xs font-mono font-medium uppercase tracking-[0.3em] text-primary">
@@ -176,7 +153,7 @@ export function Navigation() {
                 {navItems.map((item) => (
                   <Link
                     key={item.name}
-                    href={item.href}
+                    href={item.href} aria-current={isActive(item.href) ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
                     className={`flex min-h-11 items-center rounded-lg px-4 text-[15px] font-medium transition-colors duration-200 ${
                       isActive(item.href)
@@ -188,7 +165,7 @@ export function Navigation() {
                   </Link>
                 ))}
               </nav>
-              <div className="mt-2 flex items-center gap-1 border-t border-border/60 pt-3">
+              <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-border/60 pt-3">
                 <ThemeToggle />
                 {socials.map((s) => (
                   <a
@@ -213,6 +190,6 @@ export function Navigation() {
           </Sheet>
         </div>
       </nav>
-    </motion.header>
+    </header>
   )
 }

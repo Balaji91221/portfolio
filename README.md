@@ -2,7 +2,7 @@
 
 **Applied AI, full-stack engineering, and technical writing in one place.**
 
-A personal portfolio built with Next.js and TypeScript. Visitors can explore selected projects, engineering experience, skills, and contact information through dedicated pages and an animated interface.
+A personal portfolio built with Next.js and TypeScript. Visitors can explore selected projects, engineering experience, skills, and contact information through dedicated pages and a responsive interface.
 
 [Explore the code](app) · [Project gallery](app/projects/page.tsx) · [Setup](#run-locally) · [Architecture](#architecture)
 
@@ -14,7 +14,7 @@ A project list rarely explains the work behind it. This site gives recruiters, c
 
 - Home page with selected work, skills, writing topics, and professional background.
 - Dedicated about, experience, projects, and contact pages.
-- Reusable animation, navigation, theme, and UI components.
+- Reusable navigation, theme, and UI components.
 - Metadata, sitemap, robots, and Open Graph image routes.
 
 ## Run locally
@@ -22,7 +22,7 @@ A project list rarely explains the work behind it. This site gives recruiters, c
 Use Node.js and npm. From the repository root:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -33,7 +33,7 @@ npm run build
 npm start
 ```
 
-The second pair builds and serves a production bundle. The package declares Next.js 14, React 18, TypeScript, Tailwind CSS, and Framer Motion.
+The second pair builds and serves a production bundle. The package declares Next.js 14, React 18, TypeScript and Tailwind CSS.
 
 ## Architecture
 
@@ -41,12 +41,12 @@ The second pair builds and serves a production bundle. The package declares Next
 flowchart LR
   Visitor[Visitor] --> Routes[Next.js App Router]
   Routes --> Pages[Home and profile pages]
-  Pages --> Components[Shared UI and motion components]
+  Pages --> Components[Shared UI components]
   Pages --> Content[Project and skills content]
   Components --> Assets[Images and public assets]
 ```
 
-Page components own the content and composition. Shared components provide presentation and interaction; reusable skill data lives in `lib/skills.ts`.
+Page components own the content and composition. Shared components provide presentation and interaction; reusable skill data lives in `lib/profile.ts`.
 
 | Location | Responsibility |
 |---|---|
