@@ -1,3 +1,5 @@
+import { ImageViewer } from "@/components/image-viewer"
+
 const certificates = [
   { title: "Oracle Certified Generative AI Professional", org: "Oracle University", img: "/certificates/oracle-genai-professional.webp" },
   { title: "Oracle Certified Data Science Professional", org: "Oracle University", img: "/certificates/oracle-ds.webp" },
@@ -28,7 +30,11 @@ export default function About() {
       </section>
       <section className="band">
         <h2>Certifications</h2>
-        <div>{certificates.map(c => <a key={c.img} className="block py-4 border-b" href={c.img}>{c.title}<small className="block">{c.org}</small></a>)}</div>
+        <div>
+          {certificates.map(c => (
+            <ImageViewer key={c.img} src={c.img} title={c.title} label={c.title} issuer={c.org} />
+          ))}
+        </div>
       </section>
     </div>
   )

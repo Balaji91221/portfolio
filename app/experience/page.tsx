@@ -1,3 +1,4 @@
+import { ImageViewer } from "@/components/image-viewer"
 import { systems } from "@/lib/profile"
 
 export default function Experience() {
@@ -21,8 +22,16 @@ export default function Experience() {
       <section className="band" id="talks">
         <h2>Guest lectures</h2>
         <div>
-          <article><h3>AI in the Real World</h3><p>VIT-AP executive development programme · April 2026</p><a href="/lectures/edp.webp">View programme</a></article>
-          <article><h3>AI, ML and the evolution of generative AI</h3><p>VIT-AP AI Pre-Summit · February 2026</p><a href="/lectures/image.webp">View event poster</a></article>
+          <article>
+            <h3>AI in the Real World</h3>
+            <p>VIT-AP executive development programme · April 2026</p>
+            <ImageViewer src="/lectures/edp.webp" title="AI in the Real World" label="View programme" />
+          </article>
+          <article>
+            <h3>AI, ML and the evolution of generative AI</h3>
+            <p>VIT-AP AI Pre-Summit · February 2026</p>
+            <ImageViewer src="/lectures/image.webp" title="AI, ML and the evolution of generative AI" label="View event poster" />
+          </article>
         </div>
       </section>
     </div>
