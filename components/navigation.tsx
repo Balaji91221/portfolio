@@ -14,9 +14,6 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { Menu, X, Github, Linkedin, Download, ArrowUpRight } from "lucide-react"
-import Image from "next/image"
-import balaji from "../public/balaji-professional.jpg"
-
 const navItems = [
   { name: "Home", href: "/" },
   { name: "Projects", href: "/projects" },
@@ -63,19 +60,7 @@ export function Navigation() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b bg-background">
       <nav aria-label="Primary" className="shell flex h-[72px] items-center justify-between gap-1">
-        {/* Logo */}
-        <Link href="/" className="group flex shrink-0 items-center gap-2.5 rounded-full py-1 pl-1 pr-2">
-          <span className="block h-9 w-9 overflow-hidden rounded-full ring-1 ring-border transition-shadow duration-200 group-hover:ring-2 group-hover:ring-primary">
-            <Image
-              src={balaji}
-              alt="Kelavath Balaji Naik"
-              width={36}
-              height={36}
-              className="h-full w-full object-cover"
-            />
-          </span>
-        </Link>
-
+        <Link href="/" aria-label="Kelavath Balaji Naik home" className="monogram">KBN<span>.</span></Link>
         {/* Desktop links */}
         <div className="hidden items-center gap-0.5 md:flex">
           {navItems.map((item) => (

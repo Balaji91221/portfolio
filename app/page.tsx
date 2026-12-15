@@ -1,8 +1,7 @@
 import Link from "next/link"
-import Image from "next/image"
+import { Metrics, ProfileCard, SystemCards } from "@/components/portfolio-motion"
 import { ArrowUpRight, Download } from "lucide-react"
-import portrait from "@/public/balaji-professional.jpg"
-import { expertise, systems } from "@/lib/profile"
+import { expertise } from "@/lib/profile"
 
 export default function HomePage() {
   return (
@@ -21,8 +20,9 @@ export default function HomePage() {
             <a href="https://github.com/Balaji91221">GitHub</a>
           </div>
         </div>
-        <Image className="portrait" src={portrait} alt="Kelavath Balaji Naik" sizes="(max-width: 719px) 84px, (max-width: 1024px) 30vw, 340px" priority />
+        <ProfileCard />
       </section>
+      <Metrics />
       <section className="band">
         <div><p className="kicker">Experience</p><h2>Samco Securities</h2><p>Applied AI Engineer · July 2025 – Present</p></div>
         <div>
@@ -34,15 +34,7 @@ export default function HomePage() {
       <section className="block-section">
         <p className="kicker">Engineering projects</p>
         <h2>Production systems</h2>
-        <div className="systems">
-          {systems.map(system => (
-            <article key={system.title}>
-              <h3>{system.title}</h3>
-              <p>{system.summary}</p>
-              <details><summary>Architecture and reliability</summary><p>{system.detail}</p><small>{system.stack}</small></details>
-            </article>
-          ))}
-        </div>
+        <SystemCards />
         <Link href="/projects">Explore independent projects</Link>
       </section>
       <section className="band" id="skills">
@@ -50,8 +42,8 @@ export default function HomePage() {
         <dl>{expertise.map(([name, tools]) => <div key={name}><dt>{name}</dt><dd>{tools}</dd></div>)}</dl>
       </section>
       <section className="band">
-        <h2>Education</h2>
-        <div><h3>VIT-AP University · 2021–2025</h3><p>B.Tech in Computer Science and Engineering, AI &amp; ML. CGPA 8.8/10.</p><Link href="/about">Education and certifications</Link></div>
+        <h2>Education &amp; achievements</h2>
+        <div><h3>VIT-AP University · 2021–2025</h3><p>B.Tech in Computer Science and Engineering, AI &amp; ML. CGPA 8.8/10.</p><p>IEEE publication on early skin cancer identification · Oracle Generative AI Professional · Microsoft Azure AI Fundamentals</p><Link href="/about">Education and certifications</Link></div>
       </section>
       <section className="band">
         <h2>Writing &amp; talks</h2>
