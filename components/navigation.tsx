@@ -16,6 +16,7 @@ import {
 import { Menu, X, Github, Linkedin, Download, ArrowUpRight } from "lucide-react"
 const navItems = [
   { name: "Home", href: "/" },
+  { name: "AI Lab", href: "/lab/voice" },
   { name: "Projects", href: "/projects" },
   { name: "About", href: "/about" },
   { name: "Experience", href: "/experience" },
@@ -54,7 +55,7 @@ export function Navigation() {
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/"
-    return pathname.startsWith(href)
+    return pathname.startsWith(href === "/lab/voice" ? "/lab/" : href)
   }
 
   return (

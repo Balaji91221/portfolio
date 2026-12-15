@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
 import Image from "next/image"
 import { RotateCw, ArrowRight, AudioLines, Search, Workflow, Server } from "lucide-react"
 import portrait from "@/public/balaji-professional.jpg"
@@ -102,12 +103,12 @@ export function Metrics() {
 }
 
 const flows = [
-  { icon: AudioLines, steps: [
+  { slug: "voice", icon: AudioLines, steps: [
     ["Speech", "LiveKit receives the caller’s audio and streams it to a speech recognizer."],
     ["Model", "The model interprets the transcript and can call tools during the conversation."],
     ["Reply", "Speech synthesis streams the response back. A second worker supports direct speech-to-speech calls."],
   ] },
-  { icon: Search, steps: [
+  { slug: "rag", icon: Search, steps: [
     ["Retrieve", "Search combines exact keyword matches with semantically similar passages."],
     ["Rerank", "The service merges the two rankings and uses an LLM to prioritize relevant passages."],
     ["Verify", "A separate check compares the proposed answer against the retrieved evidence."],
@@ -117,7 +118,7 @@ const flows = [
     ["Route", "The gateway checks provider availability and can switch providers after failure."],
     ["Measure", "Usage records feed cost dashboards, alerts and budget controls."],
   ] },
-  { icon: Workflow, steps: [
+  { slug: "mcp", icon: Workflow, steps: [
     ["Schema", "GraphQL, OpenAPI and MySQL operations become tool definitions."],
     ["Approve", "Teams review descriptions, choose tools and attach role-based access policies."],
     ["Publish", "The deployment pipeline publishes an MCP server with health checks and rollback."],
@@ -148,6 +149,7 @@ function SystemCard({ system, flow }: { system: typeof systems[number]; flow: ty
       </div>
       <p className="stage" aria-live="polite" key={step}>{flow.steps[step][1]}</p>
       <details><summary>Architecture and reliability</summary><p>{system.detail}</p><small>{system.stack}</small></details>
+      {flow.slug && <Link className="inline-block mt-4 underline underline-offset-4" href={"/lab/" + flow.slug}>Try the simulation</Link>}
     </article>
   )
 }

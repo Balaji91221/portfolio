@@ -195,7 +195,7 @@ html { scroll-padding-top: 88px; }
 .metrics div + div { border-left: 1px solid hsl(var(--border)); }
 .metrics dt { color: hsl(var(--muted-foreground)); font-size: .9rem; }
 .metrics dd { color: hsl(var(--primary)); margin: 0; font-size: clamp(2rem,4vw,3.5rem); font-weight: 650; letter-spacing: -.06em; line-height: 1.25; }
-.shell .systems { gap: 20px; margin-top: 2rem; align-items: start; }
+.shell .systems { gap: 20px; margin-top: 2rem; align-items: stretch; }
 .shell .systems article {
   border: 1px solid hsl(var(--border));
   border-radius: 14px;

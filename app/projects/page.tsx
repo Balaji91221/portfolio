@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -358,20 +359,21 @@ export default function ProjectsPage() {
           </p>
         </header>
 
-        <article className="mb-10 max-w-3xl border-l-2 border-primary pl-5">
-          <h2 className="text-xl font-semibold">AI agent platform</h2>
-          <p className="mt-3 leading-7 text-muted-foreground">
+        <article className="mb-10 rounded-xl border border-primary/40 bg-card p-5 md:p-8">
+          <h2 className="text-2xl font-semibold">AI agent platform</h2>
+          <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">
             I built a platform that lets people describe an agent, schedule its work and connect tools
             like Slack and Google Sheets. I separated the FastAPI service, scheduler, workers and
             notifications so workers can scale independently. PostgreSQL and Redis coordinate the work.
           </p>
           <details className="mt-3">
             <summary>Agent coordination</summary>
-            <p className="mt-3 leading-7 text-muted-foreground">
+            <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">
               A lead agent delegates tasks to specialist agents. I implemented A2A for discovery and
               communication, MCP for tools and encrypted storage for integration tokens.
             </p>
           </details>
+          <Link className="inline-block mt-4 text-primary underline" href="/lab/agents">Simulate a multi-agent handover</Link>
         </article>
 
         {/* ============ FILTERS ============ */}
